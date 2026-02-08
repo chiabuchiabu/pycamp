@@ -1,0 +1,46 @@
+html, body {
+  height: 100%;
+}
+
+.editor-container {
+  display: flex;
+  flex-direction: row;
+  gap: 20px; /* 左右間距 */
+  height: 500px; /* 固定高度 */
+}
+
+.editor-column {
+  flex: 1; /* 左右平分 */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.CodeMirror {
+  flex: 1; /* 編輯器填滿欄位高度 */
+  border: 1px solid #ccc;
+}
+
+#output {
+  height: 120px;
+  overflow-y: auto;
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  background: #f8f8f8;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.description {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid #ccc;
+  background: #fdfdfd;
+}
+.exercise-list {
+  list-style-type: square; /* 方塊 */
+}
+
+ 

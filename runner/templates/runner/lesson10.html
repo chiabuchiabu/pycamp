@@ -1,0 +1,72 @@
+{% extends "runner/layout.html" %}
+
+{% block title %}
+第10課：while 迴圈
+{% endblock %}
+
+{% block lesson_nav %}
+
+<a href="{% url 'lesson9' %}" class="btn btn-outline-success">
+  ← 上一課
+</a>
+
+<a href="{% url 'lesson11' %}" class="btn btn-warning">
+  下一課 →
+</a>
+
+{% endblock %}
+
+{% block editor %}
+      <textarea id="code">
+count = 1
+
+while count <= 5:
+    print(count)
+    count += 1
+</textarea>
+
+      <button class="btn btn-success mt-2" onclick="runCode()">
+        執行程式
+      </button>
+
+      <pre id="output"></pre>
+
+{% endblock %}
+
+
+
+{% block lesson %}
+
+<h3>第10課：while 迴圈 </h3>
+<p>什麼是 while 迴圈？</p>
+<ul>
+    <li>while 迴圈會持續執行某段程式直到條件不再成立。</li>   
+</ul>
+<p>while 迴圈的語法：
+<pre>
+while 條件:
+    重複執行的程式碼
+</pre>
+👉 只要條件是 True，就一直跑.</p>
+
+<p>while+if 控制流程：<br>
+    <code>
+    count = 1 <br>
+    while True: <br>
+&nbsp;&nbsp;&nbsp;&nbsp; print(count) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; if count == 3: <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; break <br>
+&nbsp;&nbsp;&nbsp;&nbsp; count += 1
+    </code><br>
+<p>
+👉 先用 True 讓它一直跑<br>
+👉 用 break 控制什麼時候停<br>
+</p>    
+
+
+
+
+
+
+
+{% endblock %}

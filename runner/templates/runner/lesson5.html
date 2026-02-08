@@ -1,0 +1,57 @@
+{% extends "runner/layout.html" %}
+
+{% block title %}
+第5課:if條件判斷
+{% endblock %}
+
+{% block lesson_nav %}
+
+<a href="{% url 'lesson4' %}" class="btn btn-outline-success">
+  ← 上一課
+</a>
+
+<a href="{% url 'lesson6' %}" class="btn btn-warning">
+  下一課 →
+</a>
+
+{% endblock %}
+
+{% block editor %}
+      <textarea id="code">
+age=18
+if age >= 18:
+    print("成年人")
+else:
+    print("未成年")
+</textarea>
+
+      <button class="btn btn-success mt-2" onclick="runCode()">
+        執行程式
+      </button>
+
+      <pre id="output"></pre>
+
+{% endblock %}
+
+
+
+{% block lesson %}
+
+<h3>第5課：if條件判斷</h3>
+
+
+<pre>在程式裡，很多時候你要做選擇。
+例如：
+    如果大於等於18歲 → 成年人
+    其他 → 未成年</pre>
+<pre>
+在python的寫法是：    
+  if 條件成立:
+    做這件事
+  else:
+    做另一件事  
+</pre>
+
+
+
+{% endblock %}

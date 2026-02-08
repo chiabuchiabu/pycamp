@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Python 線上練習平台{% endblock %}</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CodeMirror -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.14/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.14/theme/eclipse.min.css">
+
+  <!-- 自訂 CSS -->
+  <link rel="stylesheet" href="{% static 'runner/runner.css' %}">
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center">
+  <h1 class="mb-0">Python 線上練習平台</h1>
+    {% block lesson_nav %}
+      <div></div>
+    {% endblock %}
+
+  <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+    回首頁
+  </a>
+</div>
+
+  <div class="editor-container mt-3">
+
+    <!-- 左邊：固定寫死 -->
+    <div class="editor-column">
+
+      {% block editor %}
+      <textarea id="code">print("Hello Python!")</textarea>
+
+      <button class="btn btn-success mt-2" onclick="runCode()">
+        執行程式
+      </button>
+
+      <pre id="output"></pre>
+      {% endblock %}
+
+    </div>
+
+
+    <!-- 右邊：每一課不同 -->
+    <div class="editor-column">
+
+      <div class="description">
+
+        {% block lesson %}
+        <!-- 子頁面寫在這 -->
+        {% endblock %}
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- CodeMirror -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.14/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.14/mode/python/python.min.js"></script>
+
+<!-- 自訂 JS -->
+<script src="{% static 'runner/runner.js' %}"></script>
+
+</body>
+</html>

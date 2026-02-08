@@ -1,0 +1,64 @@
+{% extends "runner/layout.html" %}
+
+{% block title %}
+第11課：while 迴圈 II
+{% endblock %}
+
+{% block lesson_nav %}
+
+<a href="{% url 'lesson10' %}" class="btn btn-outline-success">
+  ← 上一課
+</a>
+
+<a href="{% url 'lesson12' %}" class="btn btn-warning">
+  下一課 →
+</a>
+
+{% endblock %}
+
+{% block editor %}
+      <textarea id="code">
+time = 10
+print("🚀 啟動倒數")
+while time > 0:
+    print("剩下", time, "秒")
+    if time <= 3:
+        print("⚠️ 警告！")
+    time -= 1
+
+print("💥 發射成功")
+
+</textarea>
+
+      <button class="btn btn-success mt-2" onclick="runCode()">
+        執行程式
+      </button>
+
+      <pre id="output"></pre>
+
+{% endblock %}
+
+
+
+{% block lesson %}
+
+<h3>第11課：while 迴圈 II </h3>
+<h5>while 迴圈的應用</h5>
+<p>程式解說：</p>
+<ul>
+    <li>定義一個變數 time = 10，代表倒數10秒</li>
+    <li>印出啟動倒數訊息</li>
+    <li>while 迴圈：只要 time > 0 就一直執行</li>
+    <li>每次迴圈印出剩下多少秒</li>
+    <li>if 條件：如果剩下時間小於等於3秒，印出警告訊息</li>
+    <li>每次迴圈把 time 減1秒</li>
+    <li>當 time 不大於0時，跳出迴圈，印出發射成功訊息</li>
+</ul>
+<p>time -= 1 是一種簡寫方式，等同於 time = time - 1<br>
+👉 每跑一次，時間少 1 秒</p>
+
+
+
+
+
+{% endblock %}

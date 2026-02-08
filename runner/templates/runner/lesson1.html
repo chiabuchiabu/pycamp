@@ -1,0 +1,46 @@
+{% extends "runner/layout.html" %}
+
+{% block title %}
+第一課：認識程式與 Python
+{% endblock %}
+
+{% block lesson_nav %}
+
+<div></div>  <!-- 第一課沒有上一課 -->
+
+<a href="{% url 'lesson2' %}" class="btn btn-warning">
+  下一課 →
+</a>
+
+{% endblock %}
+
+
+
+{% block lesson %}
+
+<h3>第一課：認識程式與 Python</h3>
+
+<p>
+程式 = 告訴電腦要做什麼的步驟<br>
+Python = 一種簡單好懂的程式語言
+</p>
+
+<p>Python 可以做：</p>
+<ul>
+  <li>計算數字</li>
+  <li>處理文字</li>
+  <li>幫助我們重複做事情</li>
+  <li>做小遊戲或工具</li>
+</ul>
+
+<p>第一個程式: print()</p>
+<pre>
+print("Hello Python!")
+</pre>
+<p>點選執行程式按鈕，看看結果！</p>
+<p>練習：把 <code>print("Hello Python!")</code> 改成 <code>print("Hello, World!")</code></p>
+<p>提示：print("Hello",end="") 會讓下一行不換行</p>
+
+
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "runner/layout.html" %}
+
+{% block title %}
+第7課：for 迴圈
+{% endblock %}
+
+{% block lesson_nav %}
+
+<a href="{% url 'lesson6' %}" class="btn btn-outline-success">
+  ← 上一課
+</a>
+
+<a href="{% url 'lesson8' %}" class="btn btn-warning">
+  下一課 →
+</a>
+
+{% endblock %}
+
+{% block editor %}
+      <textarea id="code">
+for i in range(5):
+    print("你好")
+</textarea>
+
+      <button class="btn btn-success mt-2" onclick="runCode()">
+        執行程式
+      </button>
+
+      <pre id="output"></pre>
+
+{% endblock %}
+
+
+
+{% block lesson %}
+
+<h3>第7課：for 迴圈</h3>
+<p>for 迴圈=重複做事情的工具</p>
+
+<p>  當你想要：</p>
+<p>
+✅ 重複執行某段程式<br>
+✅ 一個一個處理資料<br>
+✅ 不想一直複製貼上<br>
+就可以用 for 迴圈。
+</p>
+<p>for 迴圈基本語法 <br>
+for 變數 in 資料: <br>
+&nbsp;&nbsp;&nbsp;&nbsp;要執行的程式<br>
+</p>
+<p> <code>for i in range(3):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;
+    print(i)</code><br>
+</p>
+<ul>
+  <li>for 開始迴圈</li>
+  <li>i 是變數，可以換成其他名稱</li>
+  <li>range(3) 代表從 0 開始到 2 (不包含 3)</li>
+  <li>縮排的程式會重複執行 3 次</li>
+</ul>
+
+
+{% endblock %}
