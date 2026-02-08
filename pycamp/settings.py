@@ -27,9 +27,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY =os.getenv("SECRET_KEY", "fallback-secret-key")
 
-#'django-insecure-fuzck4nv$#frre=#4$l6bzuqmkwhkd!*99o09+hf69(j3ya5^o'
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['*']
 
