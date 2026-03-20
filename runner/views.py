@@ -1,54 +1,53 @@
 import json
 import subprocess
 import tempfile
-from django.shortcuts import render
+from django.shortcuts import render,get_object_or_404
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
+from .models import Lesson
 import sys
 import os
+import uuid
 
-USE_DOCKER=os.getenv("USE_DOCKER","false")=="true"
+USE_DOCKER = os.getenv("USE_DOCKER", "false") == "true"
+
 
 def run_python(code):
 
-    # 建立暫存檔
-    with tempfile.NamedTemporaryFile(
-        suffix=".py",
-        mode="w",
-        delete=False
-    ) as f:
-        f.write(code)
-        filename = f.name
-
     try:
 
-        # Docker 安全模式（正式環境）
+        # Docker 安全模式
         if USE_DOCKER:
 
+            container_name = "python-sandbox"
+            filename = f"/shared/{uuid.uuid4().hex}.py"
+
+            # 寫入共享 volume
+            with open(filename, "w") as f:
+                f.write(code)
+
             cmd = [
-                "docker", "run", "--rm",
-
-                "--network=none",     # 禁止網路
-                "--memory=128m",      # 限制記憶體
-                "--cpus=0.5",         # 限制 CPU
-                "--pids-limit=64",    # 防 fork bomb
-
-                "-v", f"{filename}:/app/code.py:ro",
-
-                "python-sandbox",
-                "python", "/app/code.py"
+                "docker", "exec",
+                container_name,
+                "python", filename
             ]
 
-        # 本機除錯模式（開發用）
+        # 本機除錯模式
         else:
+            with tempfile.NamedTemporaryFile(
+                suffix=".py",
+                mode="w",
+                delete=False
+            ) as f:
+                f.write(code)
+                filename = f.name
 
             cmd = [
                 sys.executable,
-                "-I",   # 隔離模式
-                "-S",   # 不載入 site-packages
+                "-I",
+                "-S",
                 filename
             ]
-
 
         result = subprocess.run(
             cmd,
@@ -59,7 +58,6 @@ def run_python(code):
 
         return result.stdout, result.stderr
 
-
     except subprocess.TimeoutExpired:
         return "", "⏱️ 執行逾時（超過 5 秒）"
 
@@ -67,10 +65,16 @@ def run_python(code):
         return "", str(e)
 
     finally:
-
-        # 刪除暫存檔
-        if os.path.exists(filename):
-            os.unlink(filename)
+        if USE_DOCKER:
+            # 刪除共享 volume 檔案
+            try:
+                if os.path.exists(filename):
+                    os.unlink(filename)
+            except:
+                pass
+        else:
+            if os.path.exists(filename):
+                os.unlink(filename)
 
 @csrf_exempt
 def run_api(request):
@@ -92,31 +96,24 @@ def run_api(request):
         return JsonResponse({"stdout": "", "stderr": str(e)})
 
 def home(request):
-    return render(request, "runner/home.html")
+    lessons = Lesson.objects.all().order_by("id")[:5]
+    lesson_6_10 = Lesson.objects.all().order_by("id")[5:10]
+    lesson_11_15 = Lesson.objects.all().order_by("id")[10:15]
+    lesson_16_20 = Lesson.objects.all().order_by("id")[15:20]
+    return render(request, "runner/newhome.html", {
+        "lessons": lessons,
+        "lesson_6_10": lesson_6_10,
+        "lesson_11_15": lesson_11_15,
+        "lesson_16_20": lesson_16_20,
+    })
 
-def lesson1(request):
-    return render(request, "runner/lesson1.html")
-def lesson2(request):
-    return render(request, "runner/lesson2.html")
-def lesson3(request):
-    return render(request, "runner/lesson3.html")
-def lesson4(request):
-    return render(request, "runner/lesson4.html")
-def lesson5(request):
-    return render(request, "runner/lesson5.html")
-def lesson6(request):
-    return render(request, "runner/lesson6.html")
-def lesson7(request):
-    return render(request, "runner/lesson7.html")
-def lesson8(request):
-    return render(request, "runner/lesson8.html")
-def lesson9(request):
-    return render(request, "runner/lesson9.html")
-def lesson10(request):
-    return render(request, "runner/lesson10.html")
-def lesson11(request):
-    return render(request, "runner/lesson11.html")
-def lesson12(request):
-    return render(request, "runner/lesson12.html")
 def about(request):
     return render(request, "runner/about.html")
+def instruction(request):
+    return render(request, "runner/instruction.html")
+
+def conten(request,id):
+    lesson = get_object_or_404(Lesson, id=id)
+    return render(request, "runner/conten.html", {
+        "lesson": lesson
+    })

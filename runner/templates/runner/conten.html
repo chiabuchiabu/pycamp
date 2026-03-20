@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python 立即練習</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+#code::placeholder {
+color: rgba(255,255,255,0.65);
+}
+</style>
+</head>
+
+
+<body class="bg-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-md navbar-dark bg-secondary fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'home' %}">來學Python !</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">首頁</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'instruction' %}">使用說明</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">關於</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- 主內容 -->
+<div class="container py-5" style="margin-top:70px;">
+
+  <!-- 課程說明 -->
+ <div class="card shadow-sm border-0">
+  <div class="card-body">
+
+    <!-- 標題 -->
+    <h4 class="fw-bold mb-4 border-bottom pb-3">{{ lesson.title }}</h4>
+
+    <!-- 學習目標 -->
+    <div class="mb-4 p-3 bg-light rounded"> 
+    <h6 class="fw-bold  mb-2">🎯 學習目標</h6>
+    <p>{{ lesson.objective|linebreaks  }}</p>
+    </div>
+
+    <!-- 知識說明 -->
+    <div class="mb-4 p-3 border-start border-4 border-info">
+    <h6 class="fw-bold mb-2">📘 知識說明</h6>
+    <p>{{ lesson.explanation|linebreaks }}</p>
+    </div> 
+
+    <!-- 範例程式 -->
+    <div class="mb-4">
+    <h6 class="fw-bold mt-4">💻 範例程式</h6>
+    <pre class="bg-light p-3 rounded">{{ lesson.example_code }}</pre>
+    </div>
+    <!-- 練習任務 -->
+  <div class="mb-3">
+
+    <!-- 標題（可點擊） -->
+    <h6 class="fw-bold text-warning"
+        data-bs-toggle="collapse"
+        data-bs-target="#taskCollapse"
+        style="cursor: pointer;">
+        📝 練習任務 ▼
+    </h6>
+
+    <!-- 可收合內容 -->
+    <div class="collapse show" id="taskCollapse">
+      <div class="p-3 bg-warning bg-opacity-10 rounded">
+        <p>{{ lesson.task|linebreaks }}</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 小結 -->
+  <div class="mb-3">
+
+    <h6 class="fw-bold"
+        data-bs-toggle="collapse"
+        data-bs-target="#summaryCollapse"
+        style="cursor: pointer;">
+        📌 小結 ▼
+    </h6>
+
+    <div class="collapse show" id="summaryCollapse">
+      <div class="p-3 bg-light rounded">
+        <p class="text-muted">{{ lesson.summary|linebreaks }}</p>
+      </div>
+    </div>
+
+  </div>
+
+  </div>
+</div>
+  <div class="row g-4">
+
+    <!-- Editor -->
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-dark text-white">
+          程式編輯器
+        </div>
+        <div class="card-body">
+
+          <textarea 
+            id="code"
+            class="form-control bg-dark text-light border-0"
+            rows="10"
+            style="font-family: monospace;" 
+            placeholder="請在這裡輸入 Python 程式碼..."
+          ></textarea>
+
+          <button class="btn btn-success mt-3 w-100" onclick="runCode()">
+            執行程式
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Output -->
+    <div class="col-12 col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-primary text-white">
+          程式輸出
+        </div>
+        <div class="card-body bg-light">
+
+          <pre 
+            id="resultOutput"
+            class="p-3 bg-white border rounded"
+            style="min-height:220px;"
+          ></pre>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function runCode() {
+    const code = document.getElementById("code").value;
+    const outputBox = document.getElementById("resultOutput");
+
+    outputBox.textContent = "⏳ 執行中...";
+
+    fetch("/run/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ code: code })
+    })
+    .then(response => response.json())
+    .then(data => {
+        let result = "";
+
+        if (data.stdout) {
+            result += data.stdout;
+        }
+
+        if (data.stderr) {
+            result += "\n⚠️ 錯誤：\n" + data.stderr;
+        }
+
+        outputBox.textContent ="STDOUT:\n" + result;
+    })
+    .catch(error => {
+        outputBox.textContent = "❌ 發生錯誤：" + error;
+    });
+}
+</script>
+
+</body>
+</html>

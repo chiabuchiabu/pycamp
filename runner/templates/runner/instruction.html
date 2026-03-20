@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python 立即練習</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f4f6f8; color: #212529;   padding-top: 80px;   }
+    .step-card { background-color: #ffffff; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 2rem; padding: 1rem; }
+    .step-img { max-width: 100%; border-radius: 10px; border: 2px solid #ddd; }
+    .step-number { font-size: 1.5rem; font-weight: bold; color: #0d6efd; margin-bottom: 0.5rem; }
+    .tip-box { background-color: #e7f1ff; padding: 15px; border-radius: 8px; margin-top: 1rem; border-left: 5px solid #0d6efd; }
+  </style>
+</head>
+<body class="bg-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-md navbar-dark bg-secondary fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'home' %}">來學Python !</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">首頁</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">使用說明</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">關於</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-5">
+    <h1 class="mb-3">快速上手指南</h1>
+    <p class="lead">跟著步驟輕鬆學會使用 Python 線上學習平台，開始你的程式學習旅程！</p>
+
+
+
+  <!-- 步驟 1 -->
+  <div class="step-card row align-items-center flex-md-row-reverse">
+    <div class="col-md-6">
+      <img src="{% static 'runner/imlearn.png' %}" alt="課程列表示意" class="step-img">
+    </div>
+    <div class="col-md-6">
+      <div class="step-number">步驟 1：選擇章節</div>
+      <p>在課程列表中挑選你想學習的章節，每個課程都有對應的章節標籤，方便快速找到目標內容。</p>
+    </div>
+  </div>
+
+  <!-- 步驟 2 -->
+  <div class="step-card row align-items-center">
+    <div class="col-md-6">
+      <img src="{% static 'runner/ins.png' %}" alt="課程內容頁示意" class="step-img">
+    </div>
+    <div class="col-md-6">
+      <div class="step-number">步驟 2：閱讀章節內容</div>
+      <p>進入課程後，你會看到章節列表與課程目標。每個章節包含說明與互動練習區。</p>
+      <div class="tip-box">
+        <strong>小技巧：</strong>練習任務、小節可以縮放，方便練習寫程式。
+      </div>
+    </div>
+  </div>
+
+  <!-- 步驟 3 -->
+  <div class="step-card row align-items-center flex-md-row-reverse">
+    <div class="col-md-6">
+      <img src="{% static 'runner/codearea.png' %}" alt="互動練習示意" class="step-img">
+    </div>
+    <div class="col-md-6">
+      <div class="step-number">步驟 3：互動練習</div>
+      <p>在程式編輯器輸入程式碼並點擊「執行程式」，即可立即看到結果。</p>
+      <div class="tip-box">
+        <strong>小技巧：</strong>若輸入錯誤會有錯誤提示，幫助你修改程式碼。
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

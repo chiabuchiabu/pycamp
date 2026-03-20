@@ -21,3 +21,10 @@ media/
 
 # Logs
 *.log
+
+# Docker
+docker-compose.override.yml
+
+# Sandbox temp files
+sandbox/tmp/
+sandbox/*.py

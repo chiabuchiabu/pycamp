@@ -1,6 +1,10 @@
 FROM python:3.11-slim
 
 RUN useradd -m runner
+
 USER runner
-WORKDIR /home/runner
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 
