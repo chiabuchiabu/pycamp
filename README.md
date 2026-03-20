@@ -1,4 +1,4 @@
-# PyCamp - 互動式Python教學平台
+# PyCamp - Interactive Python Learning Platform
 
 A secure, containerized, web-based Python execution platform built with Django and Docker.
 
@@ -6,4 +6,4 @@ Users can write and execute Python code directly in the browser, with strong san
 
 ## Live Demo
 
-https://yourdomain.com
+https://pypytw.com
